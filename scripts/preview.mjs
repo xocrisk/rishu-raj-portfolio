@@ -1,0 +1,5 @@
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { resolve,extname,sep } from 'node:path';
+const base=resolve('web');const portArg=process.argv.indexOf('--port');const port=Number(portArg>=0?process.argv[portArg+1]:process.env.PORT||4173);const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.pdf':'application/pdf','.ttf':'font/ttf','.vcf':'text/vcard'};
+createServer((req,res)=>{const path=new URL(req.url,'http://localhost').pathname;if(path==='/api/content'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({content:{},updatedAt:null}))}if(path==='/api/admin'){res.writeHead(403,{'Content-Type':'application/json'});return res.end('{"error":"Owner only"}')}const file=resolve(base,'.'+(path==='/'?'/index.html':path));if(!file.startsWith(base+sep)){res.writeHead(404);return res.end()}try{res.setHeader('Content-Type',mime[extname(file)]||'application/octet-stream');res.end(readFileSync(file))}catch{res.writeHead(404);res.end('Not found')}}).listen(port,'0.0.0.0',()=>console.log('Portfolio preview '+port));

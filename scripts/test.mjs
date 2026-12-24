@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import worker from '../dist/server/index.js';
+const sql=new DatabaseSync(':memory:');
+sql.exec(readFileSync(new URL('../drizzle/0000_portfolio.sql',import.meta.url),'utf8'));
+const env={DB:{prepare(query){const s=sql.prepare(query);function bound(...args){return{first:async()=>s.get(...args),run:async()=>s.run(...args),all:async()=>({results:s.all(...args)}),bind:bound}}return bound()}}};
+const jobs=[];const ctx={waitUntil(p){jobs.push(p)}};
+const base='https://test.example';
+env.ADMIN_TOKEN = 'test-owner-token';
+const owner = {Authorization: 'Bearer ' + env.ADMIN_TOKEN};
+const wrong = {Authorization: 'Bearer invalid'};
+
+const fetch=async(path,options={})=>worker.fetch(new Request(base+path,options),env,ctx);
+let r=await fetch('/');assert.equal(r.status,200);assert.match(await r.text(),/RISHU/);await Promise.all(jobs);
+r=await fetch('/assets/cognizance-poster.webp');assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'image/webp');assert.ok((await r.arrayBuffer()).byteLength>10000);
+r=await fetch('/api/content');assert.deepEqual((await r.json()).content,{});
+assert.equal((await fetch('/api/admin')).status,403);
+assert.equal((await fetch('/api/admin',{headers:wrong})).status,403);
+r=await fetch('/api/admin',{headers:owner});assert.equal(r.status,200);assert.equal((await r.json()).metrics.total,1);
+const body=JSON.stringify({heroTagline:'Test tagline',extra:'not allowed'});
+assert.equal((await fetch('/api/admin',{method:'POST',headers:{...owner,Origin:'https://other.example','Content-Type':'application/json'},body})).status,403);
+r=await fetch('/api/admin',{method:'POST',headers:{...owner,Origin:base,'Content-Type':'application/json'},body});
+assert.equal(r.status,200);
+assert.deepEqual((await r.json()).content,{heroTagline:'Test tagline'});
+r=await fetch('/api/content');assert.equal((await r.json()).content.heroTagline,'Test tagline');
+console.log('Worker tests passed: static assets, private admin, same-origin protection, content persistence, page-load metrics.');

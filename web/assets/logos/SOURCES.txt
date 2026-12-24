@@ -1,0 +1,21 @@
+Brand assets used solely to identify the organisations, communities, and services described in this personal portfolio. 
+XOCRISK: supplied XOCRISK pre-incubation announcement (original wordmark isolated).
+Google Connect / student community artwork: user-provided Google Student Ambassadors LPU 2026 artwork; not a claim of independent Google verification.
+LPU: https://seekvectors.com/post/lpu-logo (emblem); cross-checked against https://www.lpu.in/downloads/LPU-Logo-Guidelines.pdf
+Google: https://commons.wikimedia.org/wiki/File:Google-favicon-2015.png
+IIT Roorkee: https://ir.iitr.ac.in/pdf/International_students_guide_2023.pdf (emblem isolated from front cover).
+Cognizance: https://iitr.ac.in/Campus%20Life/index.html (festival wordmark, not a claim this is a new edition-specific logo).
+Dainik Jagran: https://www.jagranimages.com/images/07_07_2017-jagranlogo.jpg
+IBM: https://aws.amazon.com/marketplace/pp/prodview-aehjeun4gvcis
+LinkedIn: https://www.uniqone.de/images/pictures/65a2a00a/logos/in_linkedin-icon.png?w=1024
+GitHub: https://github.com/githubassets
+WhatsApp: https://www.sonicx.com.br/product
+Birsa Info-Tech: text only because the authentic issuer logo could not be established.
+
+Department of Youth Capital: https://unstop.com/events/battle-of-bands-youthvibe-2026-lovely-professional-university-lpu-punjab-1668354 (DYC wordmark isolated from supplied event organizer poster artwork).
+
+Updated official marks:
+XOCRISK original logo: https://xocrisk.dpdns.org/icon-512.png (live website icon from the site's manifest).
+Cognizance: https://www.cognizance.org.in/favicon-192.png (current official festival icon).
+IIT Roorkee: emblem extracted from the original Cognizance campus ambassador offer letter supplied by the portfolio owner; only the emblem is used.
+Department of Youth Capital: https://dyc.youthvibelpu.com/img/dyc-logo.png (official website logo, transparent outer padding removed).
